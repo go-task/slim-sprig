@@ -156,6 +156,9 @@ func TestDig(t *testing.T) {
 		`{{- $d := dict "a" (dict "b" (dict "c" 1)) }}{{ dig "a" "b" "z" "2" $d }}`: "2",
 		`{{ dict "a" 1 | dig "a" "" }}`:                                             "1",
 		`{{ dict "a" 1 | dig "z" "2" }}`:                                            "2",
+		`{{ split "," "red,blue" | dig "_1" "" }}`:                                  "blue",
+		`{{ split "," "red,blue" | dig "_2" "missing" }}`:                           "missing",
+		`{{ dict "colors" (split "," "red,blue") | dig "colors" "_0" "" }}`:         "red",
 	}
 
 	for tpl, expect := range tests {
