@@ -1,5 +1,7 @@
 package sprig
 
+import "fmt"
+
 func get(d map[string]interface{}, key string) interface{} {
 	if val, ok := d[key]; ok {
 		return val
@@ -95,7 +97,7 @@ func dig(ps ...interface{}) (interface{}, error) {
 	if len(ps) < 3 {
 		panic("dig needs at least three arguments")
 	}
-	dict := ps[len(ps)-1].(map[string]interface{})
+	dict := ps[len(ps)-1]
 	def := ps[len(ps)-2]
 	ks := make([]string, len(ps)-2)
 	for i := 0; i < len(ks); i++ {
@@ -105,14 +107,23 @@ func dig(ps ...interface{}) (interface{}, error) {
 	return digFromDict(dict, def, ks)
 }
 
-func digFromDict(dict map[string]interface{}, d interface{}, ks []string) (interface{}, error) {
+func digFromDict(dict, d interface{}, ks []string) (interface{}, error) {
 	k, ns := ks[0], ks[1:len(ks)]
-	step, has := dict[k]
+	var step interface{}
+	var has bool
+	switch dict := dict.(type) {
+	case map[string]interface{}:
+		step, has = dict[k]
+	case map[string]string:
+		step, has = dict[k]
+	default:
+		return nil, fmt.Errorf("dig expected a dictionary, got %T", dict)
+	}
 	if !has {
 		return d, nil
 	}
 	if len(ns) == 0 {
 		return step, nil
 	}
-	return digFromDict(step.(map[string]interface{}), d, ns)
+	return digFromDict(step, d, ns)
 }

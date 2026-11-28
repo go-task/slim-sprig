@@ -94,6 +94,8 @@ The `dig` function traverses a nested set of dicts, selecting keys from a list
 of values. It returns a default value if any of the keys are not found at the
 associated dict.
 
+It can also look up keys in the string maps returned by `split` and `splitn`.
+
 ```
 dig "user" "role" "humanName" "guest" $dict
 ```
