@@ -118,52 +118,15 @@ especially since Go's template package's `and` doesn't shortcut. For instance
 `a.maybeNil.iNeedThis`, and panic if `a` lacks a `maybeNil` field.)
 
 `dig` accepts its dict argument last in order to support pipelining. For instance:
-```
-merge a b c | dig "one" "two" "three" "<missing>"
-```
 
-## merge, mustMerge
-
-Merge two or more dictionaries into one, giving precedence to the dest dictionary:
-
-```
-$newdict := merge $dest $source1 $source2
+```gotemplate
+{{ dict "one" (dict "two" (dict "three" "found")) | dig "one" "two" "three" "<missing>" }}
 ```
 
-`mustMerge` will return an error in case of unsuccessful merge.
+This renders `found`.
 
-## mergeOverwrite, mustMergeOverwrite
-
-Merge two or more dictionaries into one, giving precedence from **right to left**, effectively
-overwriting values in the dest dictionary:
-
-Given:
-
-```
-dst:
-  default: default
-  overwrite: me
-  key: true
-
-src:
-  overwrite: overwritten
-  key: false
-```
-
-will result in:
-
-```
-newdict:
-  default: default
-  overwrite: overwritten
-  key: false
-```
-
-```
-$newdict := mergeOverwrite $dest $source1 $source2
-```
-
-`mustMergeOverwrite` will return an error in case of unsuccessful merge.
+Slim-sprig does not provide Sprig's `merge`, `mustMerge`, `mergeOverwrite`, or
+`mustMergeOverwrite` functions.
 
 ## keys
 
