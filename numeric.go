@@ -166,16 +166,13 @@ func round(a interface{}, p int, rOpt ...float64) float64 {
 	val := toFloat64(a)
 	places := toFloat64(p)
 
-	var round float64
 	pow := math.Pow(10, places)
 	digit := pow * val
-	_, div := math.Modf(digit)
-	if div >= roundOn {
-		round = math.Ceil(digit)
-	} else {
-		round = math.Floor(digit)
+	whole, fraction := math.Modf(digit)
+	if math.Abs(fraction) >= roundOn && fraction != 0 {
+		whole += math.Copysign(1, digit)
 	}
-	return round / pow
+	return whole / pow
 }
 
 // converts unix octal to decimal
