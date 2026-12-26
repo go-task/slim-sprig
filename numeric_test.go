@@ -306,3 +306,23 @@ func TestSeq(t *testing.T) {
 		}
 	}
 }
+
+func TestRoundNegative(t *testing.T) {
+	for _, tt := range []struct {
+		input     float64
+		precision int
+		threshold []float64
+		want      float64
+	}{
+		{input: -1.2, want: -1},
+		{input: -1.5, want: -2},
+		{input: -1.6, want: -2},
+		{input: -1.232, precision: 2, threshold: []float64{0.3}, want: -1.23},
+		{input: -1.234, precision: 2, threshold: []float64{0.3}, want: -1.24},
+		{input: -2, want: -2},
+	} {
+		if got := round(tt.input, tt.precision, tt.threshold...); got != tt.want {
+			t.Errorf("round(%v, %d, %v) = %v; want %v", tt.input, tt.precision, tt.threshold, got, tt.want)
+		}
+	}
+}
